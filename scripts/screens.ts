@@ -504,4 +504,25 @@ const group = (page: Page, name: string) =>
   await page.context().close();
 }
 
+{
+  const page = await session();
+  await tab(page, "Туннели");
+  await settle(page, 1500);
+  await page.getByRole("button", { name: "Добавить десинк-туннель", exact: true }).click();
+  await settle(page);
+  await page.getByRole("button", { name: "Сохранить изменения", exact: true }).click();
+  await settle(page, 2500);
+  const card = page.locator(".card").filter({ has: page.locator("[data-desync-badge]") }).first();
+  if (!(await card.locator("[data-desync-memory]").isVisible())) {
+    await card.getByRole("button", { name: "Развернуть", exact: true }).click();
+    await settle(page, 1500);
+  }
+  await page.setViewportSize({ width: 1280, height: 1400 });
+  await settle(page);
+  const cb = (await card.boundingBox())!;
+  const mem = (await card.locator("[data-desync-memory]").boundingBox())!;
+  await shot(page, "tunnel-desync.png", { x: 0, y: cb.y - 12, width: 1280, height: mem.y + mem.height - cb.y + 16 });
+  await page.context().close();
+}
+
 await browser.close();
