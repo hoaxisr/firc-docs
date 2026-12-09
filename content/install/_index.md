@@ -32,12 +32,12 @@ Entware ещё не стоит? Включите компонент **OPKG** (в
 - `mipsel-3.4_kn` → `mipsel-k3.4`
 - `mips-3.4_kn` → `mips-k3.4`
 
-Подключите репозиторий и поставьте пакет (пример для mipsel; для другой архитектуры замените `mipsel-k3.4` на имя своего репозитория):
+Подключите репозиторий и поставьте пакет (архитектура роутера определяется сама):
 
 ```shell
 mkdir -p /opt/etc/opkg
 grep -qs repo.hoaxisr.ru /opt/etc/opkg.conf /opt/etc/opkg/*.conf ||
-  echo "src/gz hoaxisr http://repo.hoaxisr.ru/mipsel-k3.4" > /opt/etc/opkg/hoaxisr.conf
+  echo "src/gz hoaxisr http://repo.hoaxisr.ru/$(opkg print-architecture | awk '$2 ~ /_kn$/ {sub(/_kn$/, "", $2); sub(/-/, "-k", $2); print $2; exit}')" > /opt/etc/opkg/hoaxisr.conf
 opkg update && opkg install firc
 ```
 
