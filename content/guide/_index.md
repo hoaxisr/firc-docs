@@ -16,7 +16,7 @@ cascade:
   {{< card link="lists" title="Списки" icon="collection" subtitle="Правила по ссылке: поиск в каталоге, текстовый список или rule-set sing-box, обновление по расписанию." >}}
   {{< card link="devices" title="Устройства" icon="device-mobile" subtitle="Для каких устройств работает группа: политики Keenetic, MAC, адреса вручную." >}}
   {{< card link="interfaces" title="Интерфейсы и резервирование" icon="switch-horizontal" subtitle="Основной и резервные интерфейсы, проверка, блокировка, что бывает, когда все упали." >}}
-  {{< card link="tunnels" title="Туннели" icon="link" subtitle="Встроенный клиент tunvless: VLESS и Hysteria2, ссылки, подписки, узлы, входящие порты, OpkgTun." >}}
+  {{< card link="tunnels" title="Туннели" icon="link" subtitle="Встроенный клиент tunvless: VLESS и Hysteria2, TrustTunnel, Desync" >}}
   {{< card link="journal" title="Журнал, статистика и захват" icon="beaker" subtitle="События демона, ответы DNS, запросы за сутки и поиск трафика, который идёт мимо firc." >}}
   {{< card link="settings" title="Настройки" icon="adjustments" subtitle="Что применяется сразу, а что после перезапуска; DNS-прокси, пул адресов, порт." >}}
   {{< card link="update" title="Обновление" icon="refresh" subtitle="Обновление из веб-интерфейса и через opkg." >}}

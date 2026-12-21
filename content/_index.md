@@ -71,7 +71,7 @@ firc для роутеров Keenetic уводит в туннель ровно 
   {{< card link="guide/lists/" title="Списки" icon="document-text" subtitle="Правила по ссылке: текстовые списки и rule-set sing-box." >}}
   {{< card link="guide/devices/" title="Устройства" icon="device-mobile" subtitle="Группа для всех, для политики Keenetic или для отдельных устройств." >}}
   {{< card link="guide/interfaces/" title="Интерфейсы и резервирование" icon="switch-horizontal" subtitle="Запасной интерфейс, если основной упал, и блокировка." >}}
-  {{< card link="guide/tunnels/" title="Туннели" icon="lock-closed" subtitle="VLESS и Hysteria2: ссылки, подписки, узлы, входящие порты." >}}
+  {{< card link="guide/tunnels/" title="Туннели" icon="lock-closed" subtitle="VLESS/HY2, TrustTunnel или Desync: ссылки, подписки, узлы, входящие порты." >}}
   {{< card link="guide/journal/" title="Журнал, статистика и захват" icon="clipboard-list" subtitle="DNS-ответы по группам, запросы за сутки и поиск трафика мимо firc." >}}
   {{< card link="guide/settings/" title="Настройки" icon="cog" subtitle="Что применяется сразу, а что после перезапуска." >}}
   {{< card link="guide/update/" title="Обновление" icon="refresh" subtitle="Обновление из веб-интерфейса и через opkg." >}}
