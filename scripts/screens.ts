@@ -5,7 +5,7 @@ const MOCK = Deno.env.get("FIRC_MOCK") ?? "http://localhost:6969/";
 const OUT = new URL("../static/img/ui/", import.meta.url).pathname;
 await Deno.mkdir(OUT, { recursive: true });
 
-type Opts = { backup?: boolean; hy2?: boolean; autolist?: boolean; strategies?: boolean };
+type Opts = { backup?: boolean; hy2?: boolean; autolist?: boolean; strategies?: boolean; memory?: boolean };
 
 const HY2_KEY = "0000000f:A";
 const HY2_NAME = "Hysteria2-Example";
@@ -21,6 +21,16 @@ const PASTE = [
   "--lua-desync=multidisorder:pos=1",
   "--lua-desync=fake:blob=fake_default_tls --lua-desync=multisplit:pos=1",
 ].join("\n--new\n");
+
+const MEMORY: Record<string, any>[] = [
+  { key: "youtube.com", proto: "tcp", strategy: "golden:7", wins: 14, losses: 1, ago: 3600 },
+  { key: "youtube.com", proto: "quic", strategy: "quic:25", wins: 31, losses: 0, ago: 1800 },
+  { key: "instagram.com", proto: "tcp", strategy: "silver:17", wins: 9, losses: 0, ago: 600 },
+  { key: "instagram.com", proto: "quic", strategy: "none", wins: 0, losses: 25, ago: 540, closed: true },
+  { key: "news.example.com", proto: "tcp", strategy: "none", wins: 0, losses: 12, ago: 40, via: "fallback", learning: true },
+  { key: "video.example.net", proto: "tcp", strategy: "none", wins: 0, losses: 64, ago: 300, via: "fallback" },
+  { key: "example.org", proto: "tcp", strategy: "none", wins: 3, losses: 0, ago: 7200 },
+];
 
 const AUTOLIST_NAMES: [string, string][] = [
   ["93.243.107.34.bc.googleusercontent.com", "host-93.example.net"],
@@ -124,6 +134,15 @@ async function patch(route: Route, opts: Opts) {
         .map(({ strategyError: _, strategy: __, ...r }: any) => pins[r.rule] ? { ...r, strategy: pins[r.rule] } : r),
     }));
   }
+  if (opts.memory && url.endsWith("/api/v1/tunnels/state")) {
+    const dpi = body.tunnels.find((tn: any) => tn.id === "dpi");
+    if (dpi) Object.assign(dpi, { fallback: { target: "main", up: true }, desyncKeys: MEMORY.length });
+  }
+  if (opts.memory && url.endsWith("/api/v1/tunnels/dpi/desync")) {
+    const now = Math.floor(Date.now() / 1000);
+    body.keys = MEMORY.map(({ ago, ...row }) => ({ closed: false, via: "desync", learning: false, retryAt: 0, ...row, at: now - ago }));
+    body.groups = [];
+  }
   if (opts.strategies && url.endsWith("/api/v1/strategy-files") && Array.isArray(body.files)) {
     body.files = body.files.filter((f: any) => f.name === "my_hello.bin").map((f: any) => ({ ...f, usedBy: [] }));
   }
@@ -199,7 +218,7 @@ const group = (page: Page, name: string) =>
   await tg.getByRole("button", { name: /UDP · 596/ }).click();
   await settle(page);
   const pop = await tg.boundingBox();
-  await shot(page, "rule-ports.png", { x: 0, y: pop!.y - 12, width: 1280, height: 230 });
+  await shot(page, "rule-ports.png", { x: 0, y: pop!.y - 12, width: 1280, height: pop!.height + 190 });
   await page.keyboard.press("Escape");
   await settle(page);
 
@@ -234,8 +253,11 @@ const group = (page: Page, name: string) =>
 
   await group(page, "ChatGPT").locator('button[aria-label="Select"]').first().click();
   await settle(page);
-  await shot(page, "iface-list.png", { x: 0, y: 160, width: 1280, height: 360 });
+  await page.setViewportSize({ width: 1280, height: 1100 });
+  await settle(page);
+  await shot(page, "iface-list.png", { x: 0, y: 300, width: 1280, height: 520 });
   await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 1280, height: 800 });
   await settle(page);
 
   await group(page, "ChatGPT").getByRole("button", { name: "Настройки группы" }).click();
@@ -362,10 +384,24 @@ const group = (page: Page, name: string) =>
 }
 
 {
+  const page = await session();
+  await page.setViewportSize({ width: 1280, height: 1400 });
+  const g = group(page, "Home names");
+  await g.locator("[data-collapsible-trigger]").first().click();
+  await settle(page, 1500);
+  await g.evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top - 60));
+  await settle(page);
+  const gb = (await g.boundingBox())!;
+  await shot(page, "hosts-group.png", { x: 0, y: gb.y - 12, width: 1280, height: 346 });
+  await page.context().close();
+}
+
+{
   const page = await session({ backup: true });
+  const row = (await group(page, "ChatGPT").boundingBox())!;
   await page.locator(".iface-amber").first().hover();
   await settle(page, 800);
-  await page.screenshot({ path: OUT + "iface-backup.png", clip: { x: 0, y: 160, width: 1280, height: 120 } });
+  await page.screenshot({ path: OUT + "iface-backup.png", clip: { x: 0, y: row.y - 60, width: 1280, height: row.height + 72 } });
   console.log("wrote iface-backup.png");
   await page.context().close();
 }
@@ -437,6 +473,25 @@ const group = (page: Page, name: string) =>
   const cb = (await card.boundingBox())!;
   const pol = (await card.locator("[data-router-policies]").boundingBox())!;
   await shot(page, "tunnel-opkgtun.png", { x: 0, y: cb.y - 12, width: 1280, height: pol.y + pol.height - cb.y + 24 });
+  await page.context().close();
+}
+
+{
+  const page = await session();
+  await tab(page, "Туннели");
+  await settle(page, 1500);
+  const card = page.locator('.card[data-tunnel="main"]');
+  await card.getByRole("button", { name: "Развернуть", exact: true }).click();
+  await settle(page);
+  await page.setViewportSize({ width: 1280, height: 2200 });
+  const sec = card.locator("section.sec").filter({ hasText: "Выбор по скорости" }).last();
+  await sec.getByLabel("Выбор по скорости").first().click();
+  await page.getByText("Предпочитать быстрые узлы", { exact: true }).last().click();
+  await settle(page);
+  await sec.locator("input").first().fill("https://speed.example.net/100mb.bin");
+  await settle(page);
+  await sec.locator("input").first().blur();
+  await element(sec, "tunnel-speed.png");
   await page.context().close();
 }
 
@@ -517,36 +572,30 @@ const group = (page: Page, name: string) =>
   }
   await d.getByRole("button", { name: "Сохранить" }).last().click();
   await settle(page);
-  await page.getByRole("button", { name: /Сохранить изменения/ }).first().click();
-  await settle(page, 12000);
-  for (let i = 0; i < 6; i++) {
-    const retry = g.getByRole("button", { name: /Обновить список/ });
-    const n = await retry.count();
-    if ((await g.innerText()).includes("fetch failed") && n > 0) {
-      await retry.first().click();
-      await settle(page, 6000);
-    }
+  for (let i = 0; i < 5 && (await g.innerText()).includes("ещё не обновлялся"); i++) {
+    await page.getByRole("button", { name: /Сохранить изменения/ }).first().click({ timeout: 3000 }).catch((e) => console.log(e.message));
+    await settle(page, 12000);
+  }
+  for (let i = 0; i < 12 && (await g.innerText()).includes("fetch failed"); i++) {
+    await g.getByRole("button", { name: "Обновить этот список" }).nth(i % 2).click();
+    await settle(page, 6000);
   }
   await page.mouse.move(0, 0);
   await settle(page, 300);
+  await page.setViewportSize({ width: 1280, height: 1400 });
+  await settle(page);
   const gb = (await g.boundingBox())!;
-  await shot(page, "list-group.png", { x: 0, y: gb.y - 12, width: 1280, height: 640 });
+  await shot(page, "list-group.png", { x: 0, y: gb.y - 12, width: 1280, height: 860 });
   await page.context().close();
 }
 
 {
-  const page = await session();
+  const page = await session({ memory: true });
   await tab(page, "Туннели");
   await settle(page, 1500);
-  await page.getByRole("button", { name: "Добавить десинк-туннель", exact: true }).click();
-  await settle(page);
-  await page.getByRole("button", { name: "Сохранить изменения", exact: true }).click();
+  const card = page.locator('.card[data-tunnel="dpi"]');
+  await card.getByRole("button", { name: "Развернуть", exact: true }).click();
   await settle(page, 2500);
-  const card = page.locator(".card").filter({ has: page.locator("[data-desync-badge]") }).first();
-  if (!(await card.locator("[data-desync-memory]").isVisible())) {
-    await card.getByRole("button", { name: "Развернуть", exact: true }).click();
-    await settle(page, 1500);
-  }
   await page.setViewportSize({ width: 1280, height: 1400 });
   await settle(page);
   const cb = (await card.boundingBox())!;

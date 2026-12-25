@@ -20,7 +20,7 @@ toc: false
 
 <div class="hx-mb-12">
 {{< hextra/hero-subtitle >}}
-firc для роутеров Keenetic уводит в туннель ровно те сайты, которые вы назвали, и ничего лишнего. Пакет около 2 МБ вместе со своим клиентом VLESS и Hysteria2, настройка из браузера.
+firc для роутеров Keenetic уводит в туннель ровно те сайты, которые вы назвали, и ничего лишнего. Пакет меньше 3 МБ вместе со своим клиентом VLESS, Hysteria2 и TrustTunnel, настройка из браузера.
 {{< /hextra/hero-subtitle >}}
 </div>
 
@@ -42,12 +42,12 @@ firc для роутеров Keenetic уводит в туннель ровно 
   >}}
   {{< hextra/feature-card
     title="Свой клиент"
-    subtitle="Встроенный клиент tunvless на C: VLESS (REALITY, gRPC, xhttp) и Hysteria2, подписки и проверка узлов. Скорость и память — в разделе «Замеры»."
+    subtitle="Встроенный клиент tunvless на C: VLESS (REALITY, gRPC, xhttp), Hysteria2 и TrustTunnel, подписки и проверка узлов. Скорость и память — в разделе «Замеры»."
     link="benchmarks/vless/"
   >}}
   {{< hextra/feature-card
     title="Лёгкий"
-    subtitle="Пакет около 2 МБ вместе со своим клиентом, демон на C без Go и интерпретаторов. Размер и память — в разделе «Замеры»."
+    subtitle="Пакет меньше 3 МБ вместе со своим клиентом, демон на C без Go и интерпретаторов. Размер и память — в разделе «Замеры»."
     link="benchmarks/firc/"
   >}}
 {{< /hextra/feature-grid >}}
@@ -72,6 +72,7 @@ firc для роутеров Keenetic уводит в туннель ровно 
   {{< card link="guide/devices/" title="Устройства" icon="device-mobile" subtitle="Группа для всех, для политики Keenetic или для отдельных устройств." >}}
   {{< card link="guide/interfaces/" title="Интерфейсы и резервирование" icon="switch-horizontal" subtitle="Запасной интерфейс, если основной упал, и блокировка." >}}
   {{< card link="guide/tunnels/" title="Туннели" icon="lock-closed" subtitle="VLESS/HY2, TrustTunnel или Desync: ссылки, подписки, узлы, входящие порты." >}}
+  {{< card link="guide/desync/" title="Desync" icon="puzzle" subtitle="Обход блокировок без сервера: стратегии, проверка, подбор." >}}
   {{< card link="guide/journal/" title="Журнал, статистика и захват" icon="clipboard-list" subtitle="DNS-ответы по группам, запросы за сутки и поиск трафика мимо firc." >}}
   {{< card link="guide/settings/" title="Настройки" icon="cog" subtitle="Что применяется сразу, а что после перезапуска." >}}
   {{< card link="guide/update/" title="Обновление" icon="refresh" subtitle="Обновление из веб-интерфейса и через opkg." >}}
