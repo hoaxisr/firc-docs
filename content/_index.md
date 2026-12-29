@@ -37,7 +37,7 @@ firc для роутеров Keenetic уводит в туннель ровно 
 {{< hextra/feature-grid >}}
   {{< hextra/feature-card
     title="Маршрут по домену"
-    subtitle="Решение принимается по имени сайта, а не по адресу из ответа DNS. Сайты за одним CDN больше не тянут друг друга в туннель."
+    subtitle="Решение принимается по домену сайта, а не по адресу из ответа DNS. Сайты за одним CDN больше не тянут друг друга в туннель."
     link="how-it-works"
   >}}
   {{< hextra/feature-card
@@ -73,7 +73,7 @@ firc для роутеров Keenetic уводит в туннель ровно 
   {{< card link="guide/interfaces/" title="Интерфейсы и резервирование" icon="switch-horizontal" subtitle="Запасной интерфейс, если основной упал, и блокировка." >}}
   {{< card link="guide/tunnels/" title="Туннели" icon="lock-closed" subtitle="VLESS/HY2, TrustTunnel или Desync: ссылки, подписки, узлы, входящие порты." >}}
   {{< card link="guide/desync/" title="Desync" icon="puzzle" subtitle="Обход блокировок без сервера: стратегии, проверка, подбор." >}}
-  {{< card link="guide/journal/" title="Журнал, статистика и захват" icon="clipboard-list" subtitle="DNS-ответы по группам, запросы за сутки и поиск трафика мимо firc." >}}
+  {{< card link="guide/journal/" title="Журнал, статистика и захват" icon="clipboard-list" subtitle="DNS-ответы по группам, запросы за сутки, открытые соединения и поиск трафика мимо firc." >}}
   {{< card link="guide/settings/" title="Настройки" icon="cog" subtitle="Что применяется сразу, а что после перезапуска." >}}
   {{< card link="guide/update/" title="Обновление" icon="refresh" subtitle="Обновление из веб-интерфейса и через opkg." >}}
   {{< card link="benchmarks/" title="Замеры" icon="chart-bar" subtitle="Размер, память, DNS и скорость VLESS-клиентов." >}}
