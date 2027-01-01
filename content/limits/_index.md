@@ -129,8 +129,8 @@ firc узнаёт сайт по DNS-запросу к роутеру. Мимо f
 - **протоколы** — только VLESS, Hysteria2 и TrustTunnel; VMess, Trojan, Shadowsocks, Hysteria первой версии и другие пропускаются;
 - **IPv6** — IPv6-трафик идёт только через узлы, у которых IPv6 есть; сервер с адресом `fe80::…` не подходит;
 - **транспорты VLESS** — TCP, WebSocket, HTTPUpgrade, gRPC и xhttp; нет `h2` (HTTP/2 как отдельного транспорта) и QUIC; для xhttp нет HTTP/3 (`alpn` только `h3`) и режима `stream-down`; нет TCP с `headerType=http`;
-- **маски finalmask** — `fragment`, `header-custom` и `sudoku` (одна маска `sudoku` на узел); узел с маской `xmc` пропускается;
-- **Hysteria2** — маскировка только salamander; нет ECH, проверки по открытому ключу сертификата и масок finalmask для TCP (см. [Узлы Hysteria2](../guide/tunnels/#узлы-hysteria2));
+- **маски finalmask** — `fragment`, `header-custom` и `tsudoku` (одна маска `tsudoku` на узел). Старую маску `sudoku` Xray заменил на `tsudoku` в версии 26.12.31: узел со старой маской не используется, пока владелец сервера не обновит его. Узел с маской `xmc` пропускается;
+- **Hysteria2** — маскировка только `salamander` и `gecko`; нет ECH, проверки по открытому ключу сертификата и масок finalmask для TCP (см. [Узлы Hysteria2](../guide/tunnels/#узлы-hysteria2));
 - **TrustTunnel** — только поверх HTTP/2, без HTTP/3; ссылки на подписку TrustTunnel не поддерживаются;
 - **шифрование** — `none`, TLS и REALITY; поток только `xtls-rprx-vision` и только поверх TCP;
 - **отпечаток** — только Chrome и Firefox; другие значения `fp` в ссылке (`safari`, `random` и т. п.) дают Chrome;
